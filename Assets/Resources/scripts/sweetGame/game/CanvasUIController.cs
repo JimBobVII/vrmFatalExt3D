@@ -18,6 +18,9 @@ public class CanvasUIController : MonoBehaviour
     private GameObject devButton;
     private GameObject closeDialogObject;
     private GameObject yjsDialogObject;
+    private GameObject pauseDialogObject;
+
+    public bool gamePaused;
 
     [HideInInspector] public mainSideBar mainSideBar;
     [HideInInspector] public WorkoutSideBar workoutSideBar;
@@ -50,6 +53,11 @@ public class CanvasUIController : MonoBehaviour
 
         yjsDialogObject = transform.GetChild(19).gameObject;
         yjsDialogObject.SetActive(false);
+
+        pauseDialogObject = transform.GetChild(22).gameObject;
+        pauseDialogObject.SetActive(false);
+
+        gamePaused = false;
     }
 
     void Update()
@@ -136,6 +144,33 @@ public class CanvasUIController : MonoBehaviour
     {
         AudioManager.Instance.PlaySE("click");
         SceneManager.LoadScene("sweetGameSettings");
+    }
+
+    public void onClickPauseButton()
+    {
+        if(!gamePaused)
+        {
+            AudioManager.Instance.PlaySE("card");
+            var isActive = pauseDialogObject.activeSelf;
+            pauseDialogObject.SetActive(!isActive);
+            gamePaused = true;
+            Time.timeScale = 0;
+        }
+    }
+    public void onClickPauseDialogButtonUnpause()
+    {
+        AudioManager.Instance.PlaySE("click");
+        pauseDialogObject.SetActive(false);
+        gamePaused = false;
+        Time.timeScale = 1;
+    }
+    public void onClickPauseDialogButtonExit()
+    {
+        gamePaused = false;
+        Time.timeScale = 1;
+        AudioManager.Instance.PlaySE("click");
+        SceneManager.LoadScene("sweetGameSettings");
+
     }
 
 

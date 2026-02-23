@@ -69,7 +69,10 @@ public class configSideBar : MonoBehaviour
         if (content.childCount < 6) return;
 
         var steamSection = content.GetChild(5);
-        steamButtonText = steamSection.GetChild(1).GetChild(0).GetComponent<TextMeshProUGUI>();
+        if (steamSection.childCount < 5)
+        {
+            steamButtonText = steamSection.GetChild(1).GetChild(0).GetComponent<TextMeshProUGUI>();
+        }
 
         if (content.childCount < 7) return;
 

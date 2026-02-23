@@ -33,6 +33,7 @@
     { "key": "steamSettingTextOn", "value": "オン" },
     { "key": "steamSettingTextOff", "value": "オフ" },
     { "key": "fullScreenConfigTitle", "value": "フルスクリーンモード" },
+    { "key": "windowSizeText", "value": "ウィンドウサイズ" },
 
     { "key": "yjsConfigTitle", "value": "ハイパーイキスギモード" },
     { "key": "yjsConfigOn", "value": "起動" },
@@ -57,6 +58,10 @@
     { "key": "closeDialogDescription", "value": "ゲームを終了しますか?" },
     { "key": "closeDialogCancel", "value": "キャンセル" },
     { "key": "closeDialogYes", "value": "はい" },
+
+    { "key": "pauseWindowDescription", "value": "GAME PAUSED" },
+    { "key": "pauseWindowUnpause", "value": "PLAY" },
+    { "key": "pauseWindowQuit", "value": "EXIT" },
 
     { "key": "settingSelectVRM", "value": "vrmファイルから\n選択" },
     { "key": "settingStart", "value": "始める" },

@@ -34,6 +34,7 @@
     { "key": "steamSettingTextOn", "value": "On" },
     { "key": "steamSettingTextOff", "value": "Off" },
     { "key": "fullScreenConfigTitle", "value": "Fullscreen Mode" },
+    { "key": "windowSizeText", "value": "Window Resolution" },
 
     { "key": "yjsConfigTitle", "value": "Secret Guest Mode (Legendary Super Star)" },
     { "key": "yjsConfigOn", "value": "On" },
@@ -58,6 +59,10 @@
     { "key": "closeDialogDescription", "value": "Quit the game?" },
     { "key": "closeDialogCancel", "value": "Cancel" },
     { "key": "closeDialogYes", "value": "Yes" },
+
+    { "key": "pauseWindowDescription", "value": "GAME PAUSED" },
+    { "key": "pauseWindowUnpause", "value": "Unpause" },
+    { "key": "pauseWindowQuit", "value": "Exit Game" },
 
     { "key": "settingSelectVRM", "value": "Select\nfrom VRM file" },
     { "key": "settingStart", "value": "Start" },

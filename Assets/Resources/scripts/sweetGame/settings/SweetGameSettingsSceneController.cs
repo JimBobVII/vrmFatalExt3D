@@ -1,10 +1,11 @@
 using System;
 using System.IO;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using TMPro;
 using System.Runtime.InteropServices; // 使ってないみたいに表示が出るが、必要
-
+using SimpleFileBrowser;
 
 #if !UNITY_WEBGL || UNITY_EDITOR
 using SFB;
@@ -139,41 +140,31 @@ public sealed class SweetGameSettingsSceneController : MonoBehaviour
 #else
         try
         {
-            var extensions = new[]
+            /* var extensions = new[]
             {
                 new SFB.ExtensionFilter("VRM", "vrm"),
                 new SFB.ExtensionFilter("All Files", "*"),
             };
+            */
+            FileBrowser.SetFilters( true, new FileBrowser.Filter( "VRM", ".vrm" ));
+            FileBrowser.SetDefaultFilter(".vrm");
+            StartCoroutine( ShowLoadDialogCoroutine() );
 
-            string[] paths = SFB.StandaloneFileBrowser.OpenFilePanel("Select VRM", "", extensions, false);
-            if (paths == null || paths.Length == 0 || string.IsNullOrEmpty(paths[0]))
+            IEnumerator ShowLoadDialogCoroutine()
             {
-                SetStatus("No file selected.");
-                return;
+                // Show a load file dialog and wait for a response from user
+                // Load file/folder: file, Allow multiple selection: true
+                // Initial path: default (Documents), Initial filename: empty
+                // Title: "Load File", Submit button text: "Load"
+                yield return FileBrowser.WaitForLoadDialog( FileBrowser.PickMode.Files, false, null, null, "Select VRM", "Load" );
+
+                if( FileBrowser.Success )
+                {
+                    OnStandaloneVRMPicked(FileBrowser.Result[0]);
+                }
             }
 
-            string path = paths[0];
 
-            if (!path.EndsWith(".vrm", StringComparison.OrdinalIgnoreCase))
-            {
-                SetStatus("Selected file is not .vrm");
-                return;
-            }
-
-            byte[] data = File.ReadAllBytes(path);
-            if (data == null || data.Length == 0)
-            {
-                SetStatus("Failed to read VRM file.");
-                return;
-            }
-
-            ApplyPreview(data);
-
-            SelectedVrmData = data;
-            SweetGameVrmStore.bodyVariant = BodyVariant.Normal;
-            SweetGameVrmStore.VrmData = data;
-
-            SetStatus($"Selected: {Path.GetFileName(path)} ({data.Length} bytes)");
         }
         catch (Exception e)
         {
@@ -219,6 +210,43 @@ public sealed class SweetGameSettingsSceneController : MonoBehaviour
         {
             WebGLVrmPicker_Clear();
             SetStatus($"Error: {e.Message}");
+        }
+    }
+#else
+    public void OnStandaloneVRMPicked(string path)
+    {
+        try
+        {
+            if (string.IsNullOrEmpty(path))
+            {
+                SetStatus("No file selected.");
+                return;
+            }
+
+            if (!path.EndsWith(".vrm", StringComparison.OrdinalIgnoreCase))
+            {
+                SetStatus("Selected file is not .vrm");
+                return;
+            }
+
+            byte[] data = File.ReadAllBytes(path);
+            if (data == null || data.Length == 0)
+            {
+                SetStatus("Failed to read VRM file.");
+                return;
+            }
+            ApplyPreview(data);
+
+            SelectedVrmData = data;
+            SweetGameVrmStore.bodyVariant = BodyVariant.Normal;
+            SweetGameVrmStore.VrmData = data;
+            SetStatus($"Selected: {Path.GetFileName(path)} ({data.Length} bytes)");
+
+        }
+        catch (Exception e)
+        {
+            SetStatus($"Error: {e.Message}");
+
         }
     }
 #endif
